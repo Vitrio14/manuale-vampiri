@@ -65,7 +65,7 @@ function initManuale() {
     const volumePages = {
         1: ['intro', 'sommario', 'cap1', 'cap1b', 'cap2', 'cap2b', 'cap2c', 'cap3', 'cap3b'],
         2: ['prologo', 'sommario', 'cap1', 'cap1b', 'cap1c', 'cap2', 'cap2b', 'cap3', 'cap3b', 'cap4', 'cap4b', 'cap5', 'epilogo'],
-        3: [] // Work in Progress
+        3: ['ombre']
     };
 
     let currentVol = 1;
