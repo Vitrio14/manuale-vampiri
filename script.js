@@ -61,10 +61,11 @@ function initManuale() {
     const backTop = document.getElementById('manuale-back-top');
     if (!coverView || !inside) return;
 
-    // Ordine pagine per volume (pronto per Vol. 2)
+    // Ordine pagine per volume
     const volumePages = {
         1: ['intro', 'sommario', 'cap1', 'cap1b', 'cap2', 'cap2b', 'cap2c', 'cap3', 'cap3b'],
-        2: [] // quando aggiungi pagine: ['cap4', 'cap5', ...] e i relativi #mp-* + bottoni nav
+        2: ['prologo', 'sommario', 'cap1', 'cap1b', 'cap1c', 'cap2', 'cap2b', 'cap3', 'cap3b', 'cap4', 'cap4b', 'cap5', 'epilogo'],
+        3: [] // Work in Progress
     };
 
     let currentVol = 1;
@@ -77,10 +78,15 @@ function initManuale() {
         });
         const nav1 = document.getElementById('manuale-page-nav-v1');
         const nav2 = document.getElementById('manuale-page-nav-v2');
+        const nav3 = document.getElementById('manuale-page-nav-v3');
         if (nav1) nav1.hidden = vol !== 1;
         if (nav2) {
             const hasPages = (volumePages[2] || []).length > 0;
             nav2.hidden = vol !== 2 || !hasPages;
+        }
+        if (nav3) {
+            const hasPages = (volumePages[3] || []).length > 0;
+            nav3.hidden = vol !== 3 || !hasPages;
         }
         const pages = volumePages[vol] || [];
         if (pages.length) {
@@ -108,15 +114,13 @@ function initManuale() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    const openV1 = document.getElementById('manuale-open-v1');
-    const ctaV1 = document.getElementById('manuale-cta-v1');
-    const openV2 = document.getElementById('manuale-open-v2');
-    const ctaV2 = document.getElementById('manuale-cta-v2');
-
-    if (openV1) openV1.addEventListener('click', () => openManuale(1));
-    if (ctaV1) ctaV1.addEventListener('click', () => openManuale(1));
-    if (openV2) openV2.addEventListener('click', () => openManuale(2));
-    if (ctaV2) ctaV2.addEventListener('click', () => openManuale(2));
+    // Bind cover buttons for all volumes
+    [1, 2, 3].forEach(vol => {
+        const openBtn = document.getElementById('manuale-open-v' + vol);
+        const ctaBtn = document.getElementById('manuale-cta-v' + vol);
+        if (openBtn) openBtn.addEventListener('click', () => openManuale(vol));
+        if (ctaBtn) ctaBtn.addEventListener('click', () => openManuale(vol));
+    });
     if (closeBtn) closeBtn.addEventListener('click', closeManuale);
 
     function updatePageNav() {
@@ -151,15 +155,18 @@ function initManuale() {
             });
         }
 
-        document.querySelectorAll('.manuale-page').forEach(p => {
-            p.classList.toggle('is-on', p.id === 'mp-' + id);
-        });
+        // Hide all pages in current volume, show the target
+        if (activePane) {
+            activePane.querySelectorAll('.manuale-page').forEach(p => {
+                p.classList.toggle('is-on', p.id === 'mp-v' + currentVol + '-' + id);
+            });
+        }
 
         updatePageNav();
 
         if (scrollToContent !== false) {
             requestAnimationFrame(() => {
-                const pageEl = document.getElementById('mp-' + id);
+                const pageEl = document.getElementById('mp-v' + currentVol + '-' + id);
                 if (pageEl) {
                     const top = pageEl.getBoundingClientRect().top + window.scrollY - 90;
                     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
@@ -182,7 +189,7 @@ function initManuale() {
         });
     });
 
-    [1, 2].forEach(vol => {
+    [1, 2, 3].forEach(vol => {
         const prev = document.getElementById('manuale-prev-v' + vol);
         const next = document.getElementById('manuale-next-v' + vol);
         if (prev) {

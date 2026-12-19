@@ -1795,8 +1795,14 @@ body:has(#libro.active) .container {
     flex-wrap: wrap;
     justify-content: center;
     align-items: flex-start;
-    gap: 2.5rem 3rem;
+    gap: 1.8rem 2.2rem;
     width: 100%;
+}
+.manuale-cover-card {
+    max-width: 280px;
+}
+@media (min-width: 900px) {
+    .manuale-cover-img { width: min(260px, 28vw); }
 }
 .manuale-cover-card {
     display: flex;
